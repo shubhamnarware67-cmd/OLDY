@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; line-height: 1.2; }
+  :focus-visible { @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white rounded; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 select-none disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-primary-600 text-white hover:bg-primary-700 active:scale-[0.98] px-5 py-2.5 shadow-soft; }
+  .btn-accent { @apply btn bg-accent-500 text-white hover:bg-accent-600 active:scale-[0.98] px-5 py-2.5 shadow-soft; }
+  .btn-ghost { @apply btn text-ink-700 hover:bg-ink-100 px-4 py-2.5; }
+  .btn-outline { @apply btn border border-ink-200 text-ink-800 hover:border-primary-400 hover:text-primary-700 bg-white px-4 py-2.5; }
+  .input { @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900 placeholder:text-ink-400 transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-100; }
+  .card { @apply bg-white rounded-2xl border border-ink-100 shadow-soft; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold; }
+  .skeleton { @apply relative overflow-hidden bg-ink-100 rounded-xl; }
+  .skeleton::after { content:''; @apply absolute inset-0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); transform: translateX(-100%); animation: shimmer 1.4s infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes chipBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.88); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ripple {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(12); opacity: 0; }
+}
+
+@layer utilities {
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
